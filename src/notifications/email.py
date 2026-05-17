@@ -7,9 +7,7 @@ logger = logging.getLogger(__name__)
 
 def send_email(to: str, subject: str, body: str) -> dict:
     """Send a transactional email via SendGrid."""
-    api_key = os.environ.get("SENDGRID_API_KEY", "")
-    if not api_key:
-        raise EnvironmentError("SENDGRID_API_KEY environment variable is not set")
+    api_key = os.environ["SENDGRID_API_KEY"]  # KeyError if env var not set!
     try:
         import sendgrid
         from sendgrid.helpers.mail import Mail
